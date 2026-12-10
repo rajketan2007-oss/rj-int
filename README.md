@@ -27,7 +27,7 @@ Vite builds these into the public JavaScript, so they are read at **build** time
 
 ## Deploying (Coolify)
 
-The repo has a `Dockerfile` (Node build, then nginx serving `dist/` with single-page-app routing). In Coolify, use the **Dockerfile** build pack, port `80`, and add both variables above with **Build Variable** ticked. Changing a variable needs a redeploy.
+Use the **Nixpacks** build pack with **Is it a static site?** ticked, publish directory `/dist`, and **Is it a SPA?** ticked so routes like `/enquiry` load directly. Add both variables above with **Build Variable** ticked. Changing a variable needs a redeploy.
 
 ## Routes
 
