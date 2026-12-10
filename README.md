@@ -5,6 +5,7 @@ Frontend website and internal lead-creation interface for **RJ International Tra
 ## Setup & Scripts
 
 ```bash
+cp .env.example .env   # then edit if needed
 npm install
 npm run dev
 ```
@@ -14,6 +15,19 @@ To build static production files into `dist/`:
 ```bash
 npm run build
 ```
+
+## Environment
+
+| Variable | What it is |
+|---|---|
+| `VITE_API_BASE_URL` | CRM API base URL, e.g. `https://crm.rjit.ca` |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile **site** key (public). Empty = captcha off |
+
+Vite builds these into the public JavaScript, so they are read at **build** time and must never hold secrets. The Turnstile **secret** key lives only in the CRM backend.
+
+## Deploying (Coolify)
+
+The repo has a `Dockerfile` (Node build, then nginx serving `dist/` with single-page-app routing). In Coolify, use the **Dockerfile** build pack, port `80`, and add both variables above with **Build Variable** ticked. Changing a variable needs a redeploy.
 
 ## Routes
 

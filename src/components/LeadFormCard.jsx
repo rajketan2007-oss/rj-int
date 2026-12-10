@@ -8,13 +8,9 @@ import { submitEnquiry } from '../lib/api';
 import PhoneInputGroup from './PhoneInputGroup';
 import TurnstileWidget from './TurnstileWidget';
 
-// Cloudflare Turnstile site key (public, safe to ship in the frontend).
-// Override with VITE_TURNSTILE_SITE_KEY; set it to "off" to disable the captcha.
-const TURNSTILE_SITE_KEY = (() => {
-  const fromEnv = import.meta.env.VITE_TURNSTILE_SITE_KEY;
-  if (fromEnv === 'off') return '';
-  return fromEnv || '0x4AAAAAAGelJwz8KuOLnErN';
-})();
+// Cloudflare Turnstile SITE key (public), from .env or the build environment.
+// Leave it unset to turn the captcha off.
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '';
 
 // API field names that differ from the form's own field names.
 const API_FIELD_TO_FORM_FIELD = { phone: 'phoneNumber' };

@@ -1,9 +1,16 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'https://rj-crm-api.onrender.com'
-).replace(/\/+$/, '');
+// Set in .env (local) or as a build variable in Coolify, e.g. https://crm.rjit.ca
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(
+  /\/+$/,
+  ''
+);
 
-// The API is on Render and can take a while to wake up from idle.
-const REQUEST_TIMEOUT_MS = 60000;
+if (!API_BASE_URL) {
+  console.error(
+    'VITE_API_BASE_URL is not set: the enquiry form cannot submit. Set it in .env or in the build environment.'
+  );
+}
+
+const REQUEST_TIMEOUT_MS = 30000;
 
 export class EnquiryError extends Error {
   constructor(message, { status = 0, code = '', fieldErrors = {} } = {}) {
@@ -18,6 +25,12 @@ export class EnquiryError extends Error {
 
 // POST /api/v1/public/enquiries — public, no login needed.
 export async function submitEnquiry(payload) {
+  if (!API_BASE_URL) {
+    throw new EnquiryError(
+      'Enquiries are temporarily unavailable. Please call or WhatsApp us instead.'
+    );
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
